@@ -1,6 +1,9 @@
 <script setup>
 import { Toast } from 'vant'
 import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const searchText = ref()
 
@@ -57,6 +60,15 @@ const onCancel = () => {
   searchText.value = ''
   tagList.value = originTagList
 }
+
+const doSearchResult = () => {
+  router.push({
+    path: '/user/list',
+    query: {
+      tags: activeIds.value
+    }
+  })
+}
 </script>
 
 <template>
@@ -86,4 +98,9 @@ const onCancel = () => {
     v-model:active-id="activeIds"
     :items="tagList"
   />
+  
+  <div style="max-width: 100vw; padding-left: 10px; padding-right: 10px;">
+    <van-button block type="primary" size="normal" @click="doSearchResult">搜索伙伴</van-button>
+  </div>
+  
 </template>
