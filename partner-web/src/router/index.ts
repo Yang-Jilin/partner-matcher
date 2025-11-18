@@ -4,6 +4,7 @@ import PartnerView from '@/views/PartnerView.vue'
 import TeamView from '@/views/TeamView.vue'
 import MineView from '@/views/MineView.vue'
 import SearchView from '@/views/SearchView.vue'
+import UserEditView from '@/views/UserEditView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -27,6 +28,11 @@ const router = createRouter({
       path: '/mine',
       name: 'mine',
       component: MineView,
+    },
+    {
+      path: '/mine/edit',
+      name: 'useredit',
+      component: UserEditView,
     },
     {
       path: '/search',

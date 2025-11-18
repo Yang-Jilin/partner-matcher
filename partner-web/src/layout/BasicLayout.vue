@@ -7,7 +7,7 @@ const value = ref('')
 const active = ref('首页')
 
 const onClickLeft = () => {
-  router.push('/')
+  router.back()
 }
 const onClickRight = () => {
   router.push('/search')
