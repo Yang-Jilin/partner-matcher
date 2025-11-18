@@ -1,6 +1,5 @@
 <script setup>
-import { Toast } from 'vant'
-import { reactive, ref } from 'vue'
+import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
@@ -26,6 +25,15 @@ const originTagList = [
       { text: '大二', id: '大二' },
       { text: '大三', id: '大三' },
       { text: '大四', id: '大四' },
+    ],
+  },
+  {
+    text: '语言',
+    children: [
+      { text: 'java', id: 'java' },
+      { text: 'c', id: 'c' },
+      { text: 'python', id: 'python' },
+      { text: 'c++', id: 'c++' },
     ],
   },
 ]

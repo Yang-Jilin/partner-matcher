@@ -9,7 +9,7 @@ const user = {
   telephone: '15312345678',
   email: '3030303440@qq.com',
   invitedCode: '250218',
-  avatarUrl: 'https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIB2IBicgK28cfshpaxkWQAcjWAdH6ic5OFQJw3YzjkjE4eibwmE3kkDvf3HIg6EUFRgnjrWBqAHtNUg/132',
+  avatarURL: 'https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIB2IBicgK28cfshpaxkWQAcjWAdH6ic5OFQJw3YzjkjE4eibwmE3kkDvf3HIg6EUFRgnjrWBqAHtNUg/132',
   createTime: new Date(),
 }
 
@@ -30,7 +30,7 @@ const toEdit = (editKey, editName, currentValue) => {
 <template>
   <van-cell-group>
     <van-cell title="头像" :value="user.avatarUrl" is-link @click="toEdit('avatarUrl', '头像', user.avatarUrl)">
-      <img :src="user.avatarUrl" width="48px">
+      <img :src="user.avatarURL" width="48px">
     </van-cell>
     <van-cell title="用户名" :value="user.username" is-link @click="toEdit('username', '用户名', user.username)"/>
     <van-cell title="账号" :value="user.userAccount" />
