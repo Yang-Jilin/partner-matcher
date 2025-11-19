@@ -2,6 +2,8 @@ import axios from 'axios'
 
 const myAxios = axios.create({
   baseURL: 'http://localhost:8080/api/',
+  // 请求需要带上凭证（cookie）
+  withCredentials: true,
 })
 
 // 添加请求拦截器
@@ -25,7 +27,7 @@ myAxios.interceptors.response.use(
     // 对响应数据做点什么
     console.log(response);
     
-    return response
+    return response.data
   },
   function (error) {
     // 超出 2xx 范围的状态码都会触发该函数。

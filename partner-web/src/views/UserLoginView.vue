@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import myAxios from '@/plugins/myAxios'
 import { showFailToast, showSuccessToast } from 'vant'
+import router from '@/router'
 
 const userAccount = ref('')
 const userPassword = ref('')
@@ -15,7 +16,7 @@ const onLogin = async (values) => {
   })
   .then(function (response) {
     console.log('login success', response);  
-    return response.data?.data
+    return response.data
   })
   .catch(function (error) {
     console.log('login error', error);
@@ -23,8 +24,8 @@ const onLogin = async (values) => {
   });
   if (user) {
     console.log(user.value);
-    
     showSuccessToast(`登录成功! ${user.value.username}`)
+    router.replace('/')
   }
 }
 
@@ -34,7 +35,7 @@ const onLogin = async (values) => {
     <van-cell-group inset>
       <van-field
         v-model="userAccount"
-        name="账号"
+        name="userAccount"
         label="账号"
         placeholder="账号"
         :rules="[{ required: true, message: '请输入账号' }]"
@@ -42,7 +43,7 @@ const onLogin = async (values) => {
       <van-field
         v-model="userPassword"
         type="password"
-        name="密码"
+        name="userPassword"
         label="密码"
         placeholder="密码"
         :rules="[{ required: true, message: '请输入密码' }]"
