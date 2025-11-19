@@ -6,6 +6,7 @@ import MineView from '@/views/MineView.vue'
 import SearchView from '@/views/SearchView.vue'
 import UserEditView from '@/views/UserEditView.vue'
 import SearchResultView from '@/views/SearchResultView.vue'
+import UserLoginView from '@/views/UserLoginView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -44,6 +45,11 @@ const router = createRouter({
       path: '/user/list',
       name: 'userlist',
       component: SearchResultView
+    },
+    {
+      path: '/login',
+      name: 'userlogin',
+      component: UserLoginView
     }
   ],
 })
