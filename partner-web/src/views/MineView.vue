@@ -40,6 +40,31 @@ const toEdit = (editKey, editName, currentValue) => {
     },
   })
 }
+
+const login = () => {
+  router.push('/login')
+}
+
+const logout = async () => {
+  // 发送登出请求
+  const res = await myAxios
+    .post('/user/logout')
+    .then(function (response) {
+      console.log(response);
+      return response
+    })
+    .catch(function (error) {
+      console.log(error);
+      showFailToast('退出登录失败')
+    })
+  // 登出成功重定向到首页
+  if (res.code === 0) {
+    showSuccessToast('成功退出登录')
+    setTimeout(() => {
+      router.replace('/')
+    }, 500)
+  }
+}
 </script>
 <template>
   <div v-if="user">
@@ -80,9 +105,16 @@ const toEdit = (editKey, editName, currentValue) => {
       <van-cell title="邀请码" :value="user.invitedCode" />
       <van-cell title="注册时间" :value="user.createTime" />
     </van-cell-group>
+
+    <div style="max-width: 100vw; padding-left: 10px; padding-right: 10px">
+      <van-button block type="primary" size="normal" @click="logout">退出登录</van-button>
+    </div>
   </div>
   <div v-else>
     <van-empty description="请先登录..." />
+    <div style="max-width: 100vw; padding-left: 10px; padding-right: 10px">
+      <van-button block type="primary" size="normal" @click="login">去登录</van-button>
+    </div>
   </div>
 </template>
 <style scope></style>
