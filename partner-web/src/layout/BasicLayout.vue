@@ -3,8 +3,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-const value = ref('')
-const active = ref('首页')
+const active = ref('推荐')
 
 const onClickLeft = () => {
   router.back()
@@ -26,12 +25,12 @@ const onClickRight = () => {
     </template>
   </van-nav-bar>
 
-  <div>
+  <div style="padding-bottom: 50px;">
     <router-view />
   </div>
   
   <van-tabbar v-model="active" route>
-    <van-tabbar-item to="/" name="首页" icon="home-o">首页</van-tabbar-item>
+    <van-tabbar-item to="/" name="推荐" icon="home-o">首页</van-tabbar-item>
     <van-tabbar-item to="/partner" name="伙伴" icon="search">伙伴</van-tabbar-item>
     <van-tabbar-item to="/team" name="队伍" icon="friends-o">队伍</van-tabbar-item>
     <van-tabbar-item to="/mine" name="个人" icon="setting-o">个人</van-tabbar-item>
