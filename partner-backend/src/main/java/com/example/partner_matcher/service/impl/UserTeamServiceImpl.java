@@ -1,9 +1,9 @@
 package com.example.partner_matcher.service.impl;
 
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.example.partner_matcher.mapper.UserTeamMapper;
 import com.example.partner_matcher.model.domain.UserTeam;
 import com.example.partner_matcher.service.UserTeamService;
-import com.example.partner_matcher.mapper.UserTeamMapper;
 import org.springframework.stereotype.Service;
 
 /**

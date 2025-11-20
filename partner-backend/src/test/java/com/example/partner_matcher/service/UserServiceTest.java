@@ -1,5 +1,4 @@
 package com.example.partner_matcher.service;
-import java.util.*;
 
 import com.example.partner_matcher.common.BaseResponse;
 import com.example.partner_matcher.model.domain.User;
@@ -8,9 +7,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import javax.annotation.Resource;
+import java.util.Arrays;
+import java.util.List;
 
 import static com.example.partner_matcher.constant.UserConstant.SUPER_INVITED_CODE;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * 用户服务测试

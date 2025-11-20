@@ -6,11 +6,11 @@ import com.example.partner_matcher.common.BaseResponse;
 import com.example.partner_matcher.common.ErrorCode;
 import com.example.partner_matcher.common.ResultUtils;
 import com.example.partner_matcher.exception.BusinessException;
+import com.example.partner_matcher.mapper.UserMapper;
 import com.example.partner_matcher.model.domain.User;
+import com.example.partner_matcher.service.UserService;
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
-import com.example.partner_matcher.service.UserService;
-import com.example.partner_matcher.mapper.UserMapper;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
@@ -27,7 +27,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static com.example.partner_matcher.constant.UserConstant.*;
-import static com.example.partner_matcher.constant.UserConstant.ADMIN_ROLE;
 
 /**
 * @author yang

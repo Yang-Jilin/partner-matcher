@@ -1,7 +1,7 @@
 package com.example.partner_matcher.service;
 
-import com.example.partner_matcher.model.domain.Tag;
 import com.baomidou.mybatisplus.extension.service.IService;
+import com.example.partner_matcher.model.domain.Tag;
 
 /**
 * @author yang

@@ -1,7 +1,7 @@
 package com.example.partner_matcher.mapper;
 
-import com.example.partner_matcher.model.domain.Tag;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.example.partner_matcher.model.domain.Tag;
 
 /**
 * @author yang
