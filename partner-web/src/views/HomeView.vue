@@ -40,7 +40,7 @@ onMounted(async () => {
 <template>
   <van-cell v-for="user in userList" size="normal" center>
     <template #icon>
-      <img :src="user.avatarURL" width="48px" height="48px" />
+      <img :src="user.avatarUrl" width="48px" height="48px" />
     </template>
     <template #value>
       <span>用户名：{{ user.username }}</span>

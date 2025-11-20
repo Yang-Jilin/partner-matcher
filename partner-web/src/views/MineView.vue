@@ -12,7 +12,7 @@ import myAxios from '@/plugins/myAxios'
 //   telephone: '15312345678',
 //   email: '3030303440@qq.com',
 //   invitedCode: '250218',
-//   avatarURL: 'https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIB2IBicgK28cfshpaxkWQAcjWAdH6ic5OFQJw3YzjkjE4eibwmE3kkDvf3HIg6EUFRgnjrWBqAHtNUg/132',
+//   avatarUrl: 'https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIB2IBicgK28cfshpaxkWQAcjWAdH6ic5OFQJw3YzjkjE4eibwmE3kkDvf3HIg6EUFRgnjrWBqAHtNUg/132',
 //   createTime: new Date(),
 // }
 
@@ -41,7 +41,7 @@ const toEdit = (editKey, editName, currentValue) => {
   })
 }
 
-const login = () => {
+const toLogin = () => {
   router.push('/login')
 }
 
@@ -75,7 +75,7 @@ const logout = async () => {
         is-link
         @click="toEdit('avatarUrl', '头像', user.avatarUrl)"
       >
-        <img :src="user.avatarURL" width="48px" />
+        <img :src="user.avatarUrl" width="48px" />
       </van-cell>
       <van-cell
         title="用户名"
@@ -113,7 +113,7 @@ const logout = async () => {
   <div v-else>
     <van-empty description="请先登录..." />
     <div style="max-width: 100vw; padding-left: 10px; padding-right: 10px">
-      <van-button block type="primary" size="normal" @click="login">去登录</van-button>
+      <van-button block type="primary" size="normal" @click="toLogin">去登录</van-button>
     </div>
   </div>
 </template>

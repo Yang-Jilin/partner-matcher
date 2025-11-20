@@ -49,7 +49,7 @@ const mockUser = {
   telephone: '13234567890',
   email: '2030403440@qq.com',
   invitedCode: '250218',
-  avatarURL:
+  avatarUrl:
     'https://thirdwx.qlogo.cn/mmopen/vi_32/Q0j4TwGTfTIB2IBicgK28cfshpaxkWQAcjWAdH6ic5OFQJw3YzjkjE4eibwmE3kkDvf3HIg6EUFRgnjrWBqAHtNUg/132',
   tags: ['java', 'python', '打工人'],
   createTime: new Date(),
@@ -58,7 +58,7 @@ const mockUser = {
 <template>
   <van-cell v-for="user in userList" size="normal" center>
     <template #icon>
-      <img :src="user.avatarURL" width="48px" height="48px" />
+      <img :src="user.avatarUrl" width="48px" height="48px" />
     </template>
     <template #value>
       <span>用户名：{{ user.username }}</span>
