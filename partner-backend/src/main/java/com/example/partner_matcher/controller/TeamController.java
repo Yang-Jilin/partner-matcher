@@ -1,0 +1,44 @@
+package com.example.partner_matcher.controller;
+
+import com.example.partner_matcher.common.BaseResponse;
+import com.example.partner_matcher.common.ErrorCode;
+import com.example.partner_matcher.common.ResultUtils;
+import com.example.partner_matcher.exception.BusinessException;
+import com.example.partner_matcher.model.domain.Team;
+import com.example.partner_matcher.model.domain.User;
+import com.example.partner_matcher.model.domain.request.TeamCreateRequest;
+import com.example.partner_matcher.service.TeamService;
+import com.example.partner_matcher.service.UserService;
+import org.springframework.beans.BeanUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import javax.servlet.http.HttpServletRequest;
+
+@RestController
+@RequestMapping("/team")
+@CrossOrigin(value = "http://localhost:5173", allowCredentials = "true")
+public class TeamController {
+
+    @Autowired
+    private TeamService teamService;
+
+    @Autowired
+    private UserService userService;
+
+    @PostMapping("/create")
+    BaseResponse<Long> createTeam(@RequestBody TeamCreateRequest teamCreateRequest, HttpServletRequest request) {
+        // 前端时间格式：yyyy-MM-dd HH:mm:ss
+        // 1. 请求参数是否为空
+        if (teamCreateRequest == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "请求参数为空");
+        }
+        //   2. 是否登录，未登录不允许创建
+        User loginUser = userService.getLoginUser(request);
+        // 调用创建队伍业务接口
+        Team team = new Team();
+        BeanUtils.copyProperties(teamCreateRequest, team);
+        long teamId = teamService.addTeam(team, loginUser);
+        return ResultUtils.success(teamId);
+    }
+}

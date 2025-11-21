@@ -18,6 +18,10 @@ spring:
     port: 6379
     host: localhost
     database: 0
+  # 解决请求传递的时间到后端多8小时
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
 server:
   port: 8080
   servlet:
