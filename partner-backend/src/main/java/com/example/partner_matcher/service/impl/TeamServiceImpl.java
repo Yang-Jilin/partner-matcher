@@ -1,36 +1,42 @@
 package com.example.partner_matcher.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.partner_matcher.common.ErrorCode;
 import com.example.partner_matcher.exception.BusinessException;
 import com.example.partner_matcher.mapper.TeamMapper;
-import com.example.partner_matcher.mapper.UserMapper;
 import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
 import com.example.partner_matcher.model.domain.UserTeam;
+import com.example.partner_matcher.model.domain.dto.TeamQuery;
+import com.example.partner_matcher.model.domain.vo.TeamUserVO;
+import com.example.partner_matcher.model.domain.vo.UserVO;
 import com.example.partner_matcher.model.enums.TeamStatusEnum;
 import com.example.partner_matcher.service.TeamService;
+import com.example.partner_matcher.service.UserService;
 import com.example.partner_matcher.service.UserTeamService;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Date;
-import java.util.Optional;
+import java.util.*;
 
 /**
-* @author yang
-* @description 针对表【team(队伍表)】的数据库操作Service实现
-* @createDate 2025-11-20 20:42:45
-*/
+ * @author yang
+ * @description 针对表【team(队伍表)】的数据库操作Service实现
+ * @createDate 2025-11-20 20:42:45
+ */
 @Service
 public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
-    implements TeamService{
+        implements TeamService {
 
     @Autowired
     private UserTeamService userTeamService;
+    @Autowired
+    private UserService userService;
 
     @Override
     @Transactional(rollbackFor = Exception.class)
@@ -96,8 +102,79 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
         }
         return teamId;
     }
+
+    @Override
+    public List<TeamUserVO> listTeams(TeamQuery teamQuery, boolean isAdmin) {
+        QueryWrapper<Team> queryWrapper = new QueryWrapper<>();
+        // 1. 从请求参数中取出队伍名称进行查询
+        if (teamQuery != null) {
+            // 根据队伍id查询
+            Long id = teamQuery.getId();
+            if (id != null && id > 0) {
+                queryWrapper.eq("user_id", id);
+            }
+            // 3. 可以通过某个 关键词 同时对名称和描述进行查询
+            // 根据关键词对队名和描述进行查询
+            String searchText = teamQuery.getSearchText();
+            if (StringUtils.isNotBlank(searchText)) {
+                queryWrapper.like("name", searchText).or().like("description", searchText);
+            }
+            // 根据队名查询
+            String name = teamQuery.getName();
+            if (StringUtils.isNotBlank(name)) {
+                queryWrapper.like("name", name);
+            }
+            // 根据描述查询
+            String description = teamQuery.getDescription();
+            if (StringUtils.isNotBlank(description)) {
+                queryWrapper.like("description", description);
+            }
+            // 根据最大人数进行查询
+            Integer maxNum = teamQuery.getMaxNum();
+            if (maxNum != null && maxNum > 0) {
+                queryWrapper.eq("max_num", maxNum);
+            }
+            // 根据队长id进行查询
+            Long userId = teamQuery.getUserId();
+            if (userId != null && userId > 0) {
+                queryWrapper.eq("user_id", userId);
+            }
+            // 根据状态进行查询
+            Integer status = teamQuery.getStatus();
+            TeamStatusEnum statusEnum = TeamStatusEnum.getEnumByValue(status);
+            if (statusEnum == null) {
+                statusEnum = TeamStatusEnum.PUBLIC;
+            }
+            // 4. 只有管理员才能查看加密和非公开的队伍
+            if (!isAdmin && statusEnum.equals(TeamStatusEnum.SECRET)) {
+                throw new BusinessException(ErrorCode.NO_AUTH);
+            }
+            queryWrapper.eq("status", statusEnum.getValue());
+        }
+        // 2. 不展示已过期的队伍
+        queryWrapper.and(qw -> qw.gt("expire_time", new Date()).or().isNull("expire_time"));
+        List<Team> teamList = this.list(queryWrapper);
+        if (CollectionUtils.isEmpty(teamList)) {
+            return new ArrayList<>();
+        }
+        // 5. 关联查询队长的用户信息
+        List<TeamUserVO> teamUserVOList = new ArrayList<>();
+        for (Team team : teamList) {
+            TeamUserVO teamUserVO = new TeamUserVO();
+            Long userId = team.getUserId();
+            if (userId == null) {
+                continue;
+            }
+            BeanUtils.copyProperties(team, teamUserVO);
+            User user = userService.getById(userId);
+            // 用户脱敏
+            if (user != null) {
+                UserVO userVO = new UserVO();
+                BeanUtils.copyProperties(user, userVO);
+                teamUserVO.setCreateUser(userVO);
+            }
+            teamUserVOList.add(teamUserVO);
+        }
+        return teamUserVOList;
+    }
 }
-
-
-
-

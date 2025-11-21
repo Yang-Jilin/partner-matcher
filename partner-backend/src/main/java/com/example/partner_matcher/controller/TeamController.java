@@ -1,12 +1,15 @@
 package com.example.partner_matcher.controller;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.partner_matcher.common.BaseResponse;
 import com.example.partner_matcher.common.ErrorCode;
 import com.example.partner_matcher.common.ResultUtils;
 import com.example.partner_matcher.exception.BusinessException;
 import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
+import com.example.partner_matcher.model.domain.vo.TeamUserVO;
 import com.example.partner_matcher.model.domain.request.TeamCreateRequest;
+import com.example.partner_matcher.model.domain.dto.TeamQuery;
 import com.example.partner_matcher.service.TeamService;
 import com.example.partner_matcher.service.UserService;
 import org.springframework.beans.BeanUtils;
@@ -14,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
+import java.util.List;
 
 @RestController
 @RequestMapping("/team")
@@ -41,4 +45,16 @@ public class TeamController {
         long teamId = teamService.addTeam(team, loginUser);
         return ResultUtils.success(teamId);
     }
+
+    @GetMapping("/list")
+    BaseResponse<List<TeamUserVO>> listTeam(TeamQuery teamQuery, HttpServletRequest request) {
+        if (teamQuery == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "请求参数为空");
+        }
+        boolean isAdmin = userService.isAdmin(request);
+        List<TeamUserVO> teamlist = teamService.listTeams(teamQuery, isAdmin);
+        return ResultUtils.success(teamlist);
+    }
+
+
 }

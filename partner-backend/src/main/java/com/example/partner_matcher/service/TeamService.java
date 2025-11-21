@@ -3,6 +3,10 @@ package com.example.partner_matcher.service;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
+import com.example.partner_matcher.model.domain.dto.TeamQuery;
+import com.example.partner_matcher.model.domain.vo.TeamUserVO;
+
+import java.util.List;
 
 /**
 * @author yang
@@ -18,5 +22,13 @@ public interface TeamService extends IService<Team> {
      * @return
      */
     long addTeam(Team team, User loginUser);
+
+    /**
+     * 查询队伍
+     * @param teamQuery
+     * @param isAdmin
+     * @return
+     */
+    List<TeamUserVO> listTeams(TeamQuery teamQuery, boolean isAdmin);
 
 }

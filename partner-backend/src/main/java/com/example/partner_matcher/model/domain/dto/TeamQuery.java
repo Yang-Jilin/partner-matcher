@@ -1,15 +1,12 @@
-package com.example.partner_matcher.model.domain.VO;
+package com.example.partner_matcher.model.domain.dto;
 
 import lombok.Data;
 
 import java.util.Date;
 
 @Data
-public class TeamVO {
+public class TeamQuery {
 
-    /**
-     *
-     */
     private Long id;
 
     /**
@@ -23,6 +20,11 @@ public class TeamVO {
     private String description;
 
     /**
+     * 搜索关键词（同时对队伍名称和描述搜索）
+     */
+    private String searchText;
+
+    /**
      * 最大人数
      */
     private Integer maxNum;
@@ -33,7 +35,7 @@ public class TeamVO {
     private Date expireTime;
 
     /**
-     * 用户id
+     * 用户id（队长）
      */
     private Long userId;
 
@@ -43,17 +45,12 @@ public class TeamVO {
     private Integer status;
 
     /**
-     * 密码
+     * 分页查询-当前页
      */
-    private String password;
+    private int pageNum;
 
     /**
-     * 创建时间
+     * 分页查询-每页数量
      */
-    private Date createTime;
-
-    /**
-     * 更新时间
-     */
-    private Date updateTime;
+    private int pageSize;
 }
