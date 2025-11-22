@@ -10,6 +10,7 @@ import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
 import com.example.partner_matcher.model.domain.UserTeam;
 import com.example.partner_matcher.model.domain.dto.TeamQuery;
+import com.example.partner_matcher.model.domain.request.TeamJoinRequest;
 import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
 import com.example.partner_matcher.model.domain.vo.UserVO;
@@ -230,5 +231,70 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
 
         BeanUtils.copyProperties(teamUpdateRequest, updateTeam);
         return this.updateById(updateTeam);
+    }
+
+    @Override
+    public boolean joinTeam(TeamJoinRequest teamJoinRequest, User loginUser) {
+        Long teamId = teamJoinRequest.getTeamId();
+        Long userId = loginUser.getId();
+        if (teamId == null ||  teamId <= 0) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        // 1. 用户最多加入5个队伍
+        QueryWrapper<UserTeam> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("user_id", userId);
+        int hasJoinedNum = userTeamService.count(queryWrapper);
+        if (hasJoinedNum >= 5) {
+            throw new BusinessException(ErrorCode.NULL_ERROR, "用户加入队伍数已达上限");
+        }
+        // 2. 队伍必须存在，只能加入未满未过期的队伍
+        Team queryTeam = this.getById(teamId);
+        if (queryTeam == null) {
+            throw new BusinessException(ErrorCode.NULL_ERROR, "加入队伍不存在");
+        }
+        if (queryTeam.getExpireTime().before(new Date())) {
+            throw new BusinessException(ErrorCode.NULL_ERROR, "加入队伍已过期");
+        }
+        queryWrapper.eq("team_id", teamId);
+        int teamUserJoinedNum = userTeamService.count(queryWrapper);
+        Integer maxNum = queryTeam.getMaxNum();
+        if (maxNum == null || teamUserJoinedNum > maxNum) {
+            throw new BusinessException(ErrorCode.NULL_ERROR, "加入队伍人数已达上限");
+        }
+        // 4. 禁止加入私有队伍
+        Integer status = queryTeam.getStatus();
+        TeamStatusEnum statusEnum = TeamStatusEnum.getEnumByValue(status);
+        if (statusEnum == null) {
+            statusEnum = TeamStatusEnum.PUBLIC;
+        }
+        if (statusEnum.equals(TeamStatusEnum.PRIVATE)) {
+            throw new BusinessException(ErrorCode.NO_AUTH, "不能加入私有队伍");
+        }
+        // 5. 如果加入的队伍是加密的，必须密码校验
+        if (statusEnum.equals(TeamStatusEnum.SECRET)) {
+            if (StringUtils.isBlank(teamJoinRequest.getPassword())) {
+                throw new BusinessException(ErrorCode.PARAMS_ERROR, "加密队伍未输入密码");
+            } else {
+                if (!queryTeam.getPassword().equals(teamJoinRequest.getPassword())) {
+                    throw new BusinessException(ErrorCode.NO_AUTH, "密码错误");
+                }
+            }
+        }
+        // 3. 不能加入自己创建的队伍，不能重复加入已加入的队伍（幂等性）
+        if (queryTeam.getUserId().equals(userId)) {
+            throw new BusinessException(ErrorCode.NO_AUTH, "不能加入自己创建的队伍");
+        }
+        queryWrapper.eq("team_id", teamId).eq("user_id", userId);
+        int count = userTeamService.count(queryWrapper);
+        if (count >= 1) {
+            throw new BusinessException(ErrorCode.NULL_ERROR, "不能重复加入队伍");
+        }
+
+        // 6. 新增队伍-用户关联表信息
+        UserTeam userTeam = new UserTeam();
+        userTeam.setTeamId(teamId);
+        userTeam.setUserId(loginUser.getId());
+        userTeam.setJoinTime(new Date());
+        return userTeamService.save(userTeam);
     }
 }
