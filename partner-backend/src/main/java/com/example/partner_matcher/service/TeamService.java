@@ -4,6 +4,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
 import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
 import com.example.partner_matcher.model.domain.dto.TeamQuery;
+import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
 
 import java.util.List;
@@ -31,4 +32,5 @@ public interface TeamService extends IService<Team> {
      */
     List<TeamUserVO> listTeams(TeamQuery teamQuery, boolean isAdmin);
 
+    boolean updateTeam(TeamUpdateRequest teamUpdateRequest,  User loginUser);
 }

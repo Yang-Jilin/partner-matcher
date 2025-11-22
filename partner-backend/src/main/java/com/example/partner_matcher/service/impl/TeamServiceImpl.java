@@ -10,6 +10,7 @@ import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
 import com.example.partner_matcher.model.domain.UserTeam;
 import com.example.partner_matcher.model.domain.dto.TeamQuery;
+import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
 import com.example.partner_matcher.model.domain.vo.UserVO;
 import com.example.partner_matcher.model.enums.TeamStatusEnum;
@@ -176,5 +177,58 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
             teamUserVOList.add(teamUserVO);
         }
         return teamUserVOList;
+    }
+
+    @Override
+    public boolean updateTeam(TeamUpdateRequest teamUpdateRequest, User loginUser) {
+        // 1. 判断请求参数是否为空
+        if (teamUpdateRequest == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        Long id = teamUpdateRequest.getId();
+        if (id == null || id <= 0) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        // 2. 查询队伍是否存在
+        Team oldTeam = this.getById(id);
+        if (oldTeam == null) {
+            throw new BusinessException(ErrorCode.NULL_ERROR);
+        }
+        // 如果参数未输入，则默认不修改
+        if (StringUtils.isBlank(teamUpdateRequest.getName())) {
+            teamUpdateRequest.setName(oldTeam.getName());
+        }
+        if (StringUtils.isBlank(teamUpdateRequest.getDescription())) {
+            teamUpdateRequest.setDescription(oldTeam.getDescription());
+        }
+        if (StringUtils.isBlank(teamUpdateRequest.getPassword())) {
+            teamUpdateRequest.setPassword(oldTeam.getPassword());
+        }
+        if (teamUpdateRequest.getExpireTime() == null) {
+            teamUpdateRequest.setExpireTime(oldTeam.getExpireTime());
+        }
+        // 3. 只有管理员和队长才可以修改
+        boolean hasAuthority = oldTeam.getUserId().equals(loginUser.getId()) || userService.isAdmin(loginUser);
+        if (!hasAuthority) {
+            throw new BusinessException(ErrorCode.NO_AUTH);
+        }
+        // 4. 如果队伍加密，则需输入密码
+        Integer status = teamUpdateRequest.getStatus();
+        TeamStatusEnum statusEnum = TeamStatusEnum.getEnumByValue(status);
+        if (statusEnum == null) {
+            statusEnum = TeamStatusEnum.PUBLIC;
+        }
+        if (statusEnum.equals(TeamStatusEnum.SECRET)) {
+            if (StringUtils.isBlank(teamUpdateRequest.getPassword())) {
+                throw new BusinessException(ErrorCode.PARAMS_ERROR, "加密队伍未输入密码");
+            }
+        }
+        // TODO 5. 如果新值和老值一致就不用update
+
+        // 6.更新
+        Team updateTeam = new Team();
+
+        BeanUtils.copyProperties(teamUpdateRequest, updateTeam);
+        return this.updateById(updateTeam);
     }
 }

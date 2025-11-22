@@ -7,6 +7,7 @@ import com.example.partner_matcher.common.ResultUtils;
 import com.example.partner_matcher.exception.BusinessException;
 import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
+import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
 import com.example.partner_matcher.model.domain.request.TeamCreateRequest;
 import com.example.partner_matcher.model.domain.dto.TeamQuery;
@@ -56,5 +57,20 @@ public class TeamController {
         return ResultUtils.success(teamlist);
     }
 
+    @PostMapping("/update")
+    BaseResponse<Boolean> updateTeam(@RequestBody TeamUpdateRequest teamUpdateRequest, HttpServletRequest request) {
+        if (teamUpdateRequest ==  null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "请求参数为空");
+        }
+        User loginUser = userService.getLoginUser(request);
+        if (loginUser == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "未登录");
+        }
+        boolean result = teamService.updateTeam(teamUpdateRequest, loginUser);
+        if (!result) {
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "更新失败");
+        }
+        return ResultUtils.success(result);
+    }
 
 }
