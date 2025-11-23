@@ -5,6 +5,7 @@ import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
 import com.example.partner_matcher.model.domain.dto.TeamQuery;
 import com.example.partner_matcher.model.domain.request.TeamJoinRequest;
+import com.example.partner_matcher.model.domain.request.TeamQuitRequest;
 import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
 
@@ -48,4 +49,13 @@ public interface TeamService extends IService<Team> {
      * @return
      */
     boolean joinTeam(TeamJoinRequest teamJoinRequest, User loginUser);
+
+    /**
+     * 用户退出队伍
+     * @param teamQuitRequest
+     * @param loginUser
+     * @return
+     */
+    boolean quitTeam(TeamQuitRequest teamQuitRequest, User loginUser);
+
 }

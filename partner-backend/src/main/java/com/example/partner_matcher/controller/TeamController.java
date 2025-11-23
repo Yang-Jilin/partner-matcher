@@ -8,6 +8,7 @@ import com.example.partner_matcher.exception.BusinessException;
 import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
 import com.example.partner_matcher.model.domain.request.TeamJoinRequest;
+import com.example.partner_matcher.model.domain.request.TeamQuitRequest;
 import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
 import com.example.partner_matcher.model.domain.request.TeamCreateRequest;
@@ -86,6 +87,22 @@ public class TeamController {
         boolean result = teamService.joinTeam(teamJoinRequest, loginUser);
         if (!result) {
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "加入失败");
+        }
+        return ResultUtils.success(result);
+    }
+
+    @PostMapping("/quit")
+    BaseResponse<Boolean> quitTeam(@RequestBody TeamQuitRequest teamQuitRequest, HttpServletRequest request) {
+        if (teamQuitRequest == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        User loginUser = userService.getLoginUser(request);
+        if (loginUser == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "未登录");
+        }
+        boolean result = teamService.quitTeam(teamQuitRequest, loginUser);
+        if (!result) {
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "退出失败");
         }
         return ResultUtils.success(result);
     }

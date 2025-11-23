@@ -1,6 +1,7 @@
 package com.example.partner_matcher.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.example.partner_matcher.common.ErrorCode;
@@ -11,6 +12,7 @@ import com.example.partner_matcher.model.domain.User;
 import com.example.partner_matcher.model.domain.UserTeam;
 import com.example.partner_matcher.model.domain.dto.TeamQuery;
 import com.example.partner_matcher.model.domain.request.TeamJoinRequest;
+import com.example.partner_matcher.model.domain.request.TeamQuitRequest;
 import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
 import com.example.partner_matcher.model.domain.vo.UserVO;
@@ -296,5 +298,72 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
         userTeam.setUserId(loginUser.getId());
         userTeam.setJoinTime(new Date());
         return userTeamService.save(userTeam);
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean quitTeam(TeamQuitRequest teamQuitRequest, User loginUser) {
+        boolean isQuit = false;
+        // 1. 校验请求参数 controller已判空
+        Long teamId = teamQuitRequest.getTeamId();
+        if (teamId == null || teamId <= 0) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        Long userId = loginUser.getId();
+        // 2. 校验队伍是否存在
+        Team team = this.getById(teamId);
+        if (team == null) {
+            throw new BusinessException(ErrorCode.NULL_ERROR, "退出队伍不存在");
+        }
+        // 3. 校验我是否已加入队伍
+        QueryWrapper<UserTeam> userTeamQueryWrapper = new QueryWrapper<>();
+        userTeamQueryWrapper.eq("user_id", userId).eq("team_id", teamId);
+        UserTeam userTeam = userTeamService.getOne(userTeamQueryWrapper);
+        if (userTeam == null) {
+            throw new BusinessException(ErrorCode.NULL_ERROR, "用户未加入该队伍");
+        }
+        // 4. 如果队伍
+        //    1. 只剩一人，队伍解散
+        userTeamQueryWrapper = new QueryWrapper<>();
+        userTeamQueryWrapper.eq("team_id", teamId);
+        int teamUserCount = userTeamService.count(userTeamQueryWrapper);
+        if (teamUserCount == 1) {
+            boolean removedFromUserTeam = userTeamService.remove(userTeamQueryWrapper);
+            boolean removedFromTeam = this.removeById(teamId);
+            // 同时失败才抛异常
+            if (!removedFromUserTeam || !removedFromTeam) {
+                throw new BusinessException(ErrorCode.SYSTEM_ERROR, "删除失败");
+            }
+            isQuit = true;
+        } else if (teamUserCount > 1) {
+        //    2. 还有其他人
+        //       1. 队长退出，将队长转移给第二早加入队伍的用户
+            if (userId.equals(team.getUserId())) {
+                List<UserTeam> userTeamList = userTeamService.lambdaQuery().eq(UserTeam::getTeamId, teamId).orderByAsc(UserTeam::getJoinTime).list();
+                UserTeam newUserTeam = userTeamList.get(1);
+                Long newUserId = newUserTeam.getUserId();
+                userTeamQueryWrapper = new QueryWrapper<>();
+                userTeamQueryWrapper.eq("team_id", teamId).eq("user_id", userId);
+                isQuit = userTeamService.remove(userTeamQueryWrapper);
+                if (!isQuit) {
+                    throw new BusinessException(ErrorCode.SYSTEM_ERROR, "队长退出失败");
+                }
+                UpdateWrapper<Team> updateTeamWrapper = new UpdateWrapper<>();
+                updateTeamWrapper.eq("id", teamId).set("user_id", newUserId);
+                boolean updated = this.update(updateTeamWrapper);
+                if (!updated) {
+                    throw new BusinessException(ErrorCode.SYSTEM_ERROR, "更新失败");
+                }
+                return isQuit;
+            }
+        //       2. 非队长，自己退出
+            userTeamQueryWrapper = new QueryWrapper<>();
+            userTeamQueryWrapper.eq("user_id", userId).eq("team_id", teamId);
+            isQuit = userTeamService.remove(userTeamQueryWrapper);
+            if (!isQuit) {
+                throw new BusinessException(ErrorCode.SYSTEM_ERROR, "退出失败");
+            }
+        }
+        return isQuit;
     }
 }
