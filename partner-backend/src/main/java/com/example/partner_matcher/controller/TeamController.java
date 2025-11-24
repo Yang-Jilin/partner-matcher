@@ -1,17 +1,13 @@
 package com.example.partner_matcher.controller;
 
-import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.partner_matcher.common.BaseResponse;
 import com.example.partner_matcher.common.ErrorCode;
 import com.example.partner_matcher.common.ResultUtils;
 import com.example.partner_matcher.exception.BusinessException;
 import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
-import com.example.partner_matcher.model.domain.request.TeamJoinRequest;
-import com.example.partner_matcher.model.domain.request.TeamQuitRequest;
-import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
+import com.example.partner_matcher.model.domain.request.*;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
-import com.example.partner_matcher.model.domain.request.TeamCreateRequest;
 import com.example.partner_matcher.model.domain.dto.TeamQuery;
 import com.example.partner_matcher.service.TeamService;
 import com.example.partner_matcher.service.UserService;
@@ -103,6 +99,22 @@ public class TeamController {
         boolean result = teamService.quitTeam(teamQuitRequest, loginUser);
         if (!result) {
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "退出失败");
+        }
+        return ResultUtils.success(result);
+    }
+
+    @PostMapping("/disband")
+    BaseResponse<Boolean> disbandTeam(@RequestBody TeamDisbandRequest teamDisbandRequest, HttpServletRequest request) {
+        if (teamDisbandRequest == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        User loginUser = userService.getLoginUser(request);
+        if (loginUser == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "未登录");
+        }
+        boolean result = teamService.disbandTeam(teamDisbandRequest, loginUser);
+        if (!result) {
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "解散失败");
         }
         return ResultUtils.success(result);
     }

@@ -11,6 +11,7 @@ import com.example.partner_matcher.model.domain.Team;
 import com.example.partner_matcher.model.domain.User;
 import com.example.partner_matcher.model.domain.UserTeam;
 import com.example.partner_matcher.model.domain.dto.TeamQuery;
+import com.example.partner_matcher.model.domain.request.TeamDisbandRequest;
 import com.example.partner_matcher.model.domain.request.TeamJoinRequest;
 import com.example.partner_matcher.model.domain.request.TeamQuitRequest;
 import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
@@ -365,5 +366,36 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
             }
         }
         return isQuit;
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public boolean disbandTeam(TeamDisbandRequest teamDisbandRequest, User loginUser) {
+        Long teamId = teamDisbandRequest.getTeamId();
+        if (teamId == null || teamId <= 0) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        QueryWrapper<Team> teamQueryWrapper = new QueryWrapper<>();
+        teamQueryWrapper.eq("id", teamId);
+        Team team = this.getOne(teamQueryWrapper);
+        if (team == null) {
+            throw new BusinessException(ErrorCode.NULL_ERROR, "解散队伍不存在");
+        }
+        // TODO 管理员也可以解散队伍？
+        Long userId = loginUser.getId();
+        if (!userId.equals(team.getUserId())) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "不是队长，不允许解散");
+        }
+        QueryWrapper<UserTeam> userTeamWrapper = new QueryWrapper<>();
+        userTeamWrapper.eq("team_id", teamId);
+        boolean removed = userTeamService.remove(userTeamWrapper);
+        if (!removed) {
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "用户队伍信息删除失败");
+        }
+        boolean result = this.removeById(teamId);
+        if (!result) {
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "队伍删除失败");
+        }
+        return result;
     }
 }
