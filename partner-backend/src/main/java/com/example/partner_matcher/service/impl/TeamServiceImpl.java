@@ -244,9 +244,7 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
             throw new BusinessException(ErrorCode.PARAMS_ERROR);
         }
         // 1. 用户最多加入5个队伍
-        QueryWrapper<UserTeam> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("user_id", userId);
-        int hasJoinedNum = userTeamService.count(queryWrapper);
+        long hasJoinedNum = countJoinedTeamsByUserId(userId);
         if (hasJoinedNum >= 5) {
             throw new BusinessException(ErrorCode.NULL_ERROR, "用户加入队伍数已达上限");
         }
@@ -258,10 +256,9 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
         if (queryTeam.getExpireTime().before(new Date())) {
             throw new BusinessException(ErrorCode.NULL_ERROR, "加入队伍已过期");
         }
-        queryWrapper.eq("team_id", teamId);
-        int teamUserJoinedNum = userTeamService.count(queryWrapper);
+        long teamUserCount = countTeamUserByTeamId(teamId);
         Integer maxNum = queryTeam.getMaxNum();
-        if (maxNum == null || teamUserJoinedNum > maxNum) {
+        if (maxNum == null || teamUserCount > maxNum) {
             throw new BusinessException(ErrorCode.NULL_ERROR, "加入队伍人数已达上限");
         }
         // 4. 禁止加入私有队伍
@@ -283,10 +280,11 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
                 }
             }
         }
-        // 3. 不能加入自己创建的队伍，不能重复加入已加入的队伍（幂等性）
+        // 3. 不能加入自己创建的队伍，不能重复加入已加入的队伍
         if (queryTeam.getUserId().equals(userId)) {
             throw new BusinessException(ErrorCode.NO_AUTH, "不能加入自己创建的队伍");
         }
+        QueryWrapper<UserTeam> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("team_id", teamId).eq("user_id", userId);
         int count = userTeamService.count(queryWrapper);
         if (count >= 1) {
@@ -325,9 +323,7 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
         }
         // 4. 如果队伍
         //    1. 只剩一人，队伍解散
-        userTeamQueryWrapper = new QueryWrapper<>();
-        userTeamQueryWrapper.eq("team_id", teamId);
-        int teamUserCount = userTeamService.count(userTeamQueryWrapper);
+        long teamUserCount = countTeamUserByTeamId(teamId);
         if (teamUserCount == 1) {
             boolean removedFromUserTeam = userTeamService.remove(userTeamQueryWrapper);
             boolean removedFromTeam = this.removeById(teamId);
@@ -397,5 +393,25 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "队伍删除失败");
         }
         return result;
+    }
+
+    /**
+     * 获取当前队伍人数
+     * @param teamId
+     * @return
+     */
+    private long countTeamUserByTeamId(long teamId) {
+        QueryWrapper<UserTeam> queryWrapper = new QueryWrapper<UserTeam>().eq("team_id", teamId);
+        return userTeamService.count(queryWrapper);
+    }
+
+    /**
+     * 获取当前用户加入的队伍数
+     * @param userId
+     * @return
+     */
+    private long countJoinedTeamsByUserId(long userId) {
+        QueryWrapper<UserTeam> queryWrapper = new QueryWrapper<UserTeam>().eq("user_id", userId);
+        return userTeamService.count(queryWrapper);
     }
 }

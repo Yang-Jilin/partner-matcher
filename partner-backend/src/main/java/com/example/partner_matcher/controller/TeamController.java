@@ -9,6 +9,7 @@ import com.example.partner_matcher.model.domain.User;
 import com.example.partner_matcher.model.domain.request.*;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
 import com.example.partner_matcher.model.domain.dto.TeamQuery;
+import com.example.partner_matcher.model.domain.vo.TeamVO;
 import com.example.partner_matcher.service.TeamService;
 import com.example.partner_matcher.service.UserService;
 import org.springframework.beans.BeanUtils;
