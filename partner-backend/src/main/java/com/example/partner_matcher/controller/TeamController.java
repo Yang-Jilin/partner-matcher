@@ -42,6 +42,7 @@ public class TeamController {
         // 调用创建队伍业务接口
         Team team = new Team();
         BeanUtils.copyProperties(teamCreateRequest, team);
+        team.setUserId(loginUser.getId());
         long teamId = teamService.addTeam(team, loginUser);
         return ResultUtils.success(teamId);
     }
