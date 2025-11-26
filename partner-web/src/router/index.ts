@@ -3,7 +3,7 @@ import PartnerRecommendView from '@/views/PartnerRecommendView.vue'
 import TeamRecommendView from '@/views/TeamRecommendView.vue'
 import MyTeamView from '@/views/MyTeamView.vue'
 import MineView from '@/views/MineView.vue'
-import SearchView from '@/views/SearchView.vue'
+import PartnerSearchView from '@/views/PartnerSearchView.vue'
 import UserEditView from '@/views/UserEditView.vue'
 import SearchResultView from '@/views/SearchResultView.vue'
 import UserLoginView from '@/views/UserLoginView.vue'
@@ -54,9 +54,8 @@ const router = createRouter({
       component: UserEditView,
     },
     {
-      path: '/search',
-      name: 'search',
-      component: SearchView
+      path: '/search/partners',
+      component: PartnerSearchView
     },
     {
       path: '/user/list',
