@@ -29,26 +29,31 @@ onMounted(async () => {
   console.log(userListData)
 
   if (userListData) {
-    userListData.forEach(user => {
+    userListData.forEach((user) => {
       user.tags = JSON.parse(user.tags)
-    });
+    })
     userList.value = userListData
   }
 })
-
 </script>
 <template>
-  <van-cell v-for="user in userList" size="normal" center>
-    <template #icon>
-      <img :src="user.avatarUrl" width="48px" height="48px" />
-    </template>
-    <template #value>
-      <span>用户名：{{ user.username }}</span>
-      <br />
-      <span>用户简介</span>
-      <br />
-      <van-tag type="primary" v-for="tag in user.tags" style="margin-right: 4px">{{ tag }}</van-tag>
-    </template>
-  </van-cell>
-  <van-empty v-if="!userList || userList.length < 1" description="暂无推荐"/>
+  <div style="height: 100%; display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: center;">
+    <van-cell v-for="user in userList" size="normal" center>
+      <template #icon>
+        <img :src="user.avatarUrl" width="48px" height="48px" />
+      </template>
+      <template #value>
+        <span>用户名：{{ user.username }}</span>
+        <br />
+        <span>用户简介</span>
+        <br />
+        <van-tag type="primary" v-for="tag in user.tags" style="margin-right: 4px">{{
+          tag
+        }}</van-tag>
+      </template>
+    </van-cell>
+    <div style="margin-bottom: 20%;">
+      <van-empty v-if="!userList || userList.length < 1" description="暂无推荐" />
+    </div>
+  </div>
 </template>

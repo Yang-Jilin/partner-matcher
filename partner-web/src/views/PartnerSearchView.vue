@@ -73,8 +73,8 @@ const doSearchResult = () => {
   router.push({
     path: '/user/list',
     query: {
-      tags: activeIds.value
-    }
+      tags: activeIds.value,
+    },
   })
 }
 </script>
@@ -106,9 +106,8 @@ const doSearchResult = () => {
     v-model:active-id="activeIds"
     :items="tagList"
   />
-  
-  <div style="max-width: 100vw; padding-left: 10px; padding-right: 10px;">
+
+  <div style="max-width: 100vw; padding-left: 10px; padding-right: 10px">
     <van-button block type="primary" size="normal" @click="doSearchResult">搜索伙伴</van-button>
   </div>
-  
 </template>

@@ -39,8 +39,20 @@ onMounted(async () => {
     teamList.value = res.data
   }
 })
+
+const onSearch = () => {
+  
+}
 </script>
 <template>
+  <van-search
+    v-model="searchText"
+    placeholder="请输入队伍关键字"
+    wrap-with-form
+    show-action
+    action-text="清空"
+    @search="onSearch"
+  />
   <van-cell
     v-for="team in teamList"
     center

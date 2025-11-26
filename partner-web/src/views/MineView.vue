@@ -50,11 +50,11 @@ const logout = async () => {
   const res = await myAxios
     .post('/user/logout')
     .then(function (response) {
-      console.log(response);
+      console.log(response)
       return response
     })
     .catch(function (error) {
-      console.log(error);
+      console.log(error)
       showFailToast('退出登录失败')
     })
   // 登出成功重定向到首页
@@ -67,7 +67,7 @@ const logout = async () => {
 }
 </script>
 <template>
-  <div v-if="user">
+  <div v-if="user" style="height: 100%; display: flex; flex-direction: column">
     <van-cell-group>
       <van-cell
         title="头像"
@@ -107,13 +107,15 @@ const logout = async () => {
     </van-cell-group>
 
     <div style="max-width: 100vw; padding-left: 10px; padding-right: 10px">
-      <van-button block type="primary" size="normal" @click="logout">退出登录</van-button>
+      <van-button round block type="primary" size="normal" @click="logout">退出登录</van-button>
     </div>
   </div>
-  <div v-else>
-    <van-empty description="请先登录..." />
-    <div style="max-width: 100vw; padding-left: 10px; padding-right: 10px">
-      <van-button block type="primary" size="normal" @click="toLogin">去登录</van-button>
+  <div v-else style="height: 100%; display: flex; flex-direction: column">
+    <div style="flex: 1; display: flex; justify-content: center; align-items: center">
+      <van-empty description="请先登录..." />
+    </div>
+    <div style="margin: 16px">
+      <van-button round block type="primary" size="normal" @click="toLogin">去登录</van-button>
     </div>
   </div>
 </template>
