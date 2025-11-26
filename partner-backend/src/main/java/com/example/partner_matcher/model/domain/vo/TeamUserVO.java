@@ -49,11 +49,6 @@ public class TeamUserVO implements Serializable {
     private UserVO createUser;
 
     /**
-     * 队伍成员列表
-     */
-    private List<UserVO> userList;
-
-    /**
      * 创建时间
      */
     private Date createTime;

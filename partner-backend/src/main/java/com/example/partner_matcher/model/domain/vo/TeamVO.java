@@ -4,6 +4,7 @@ import lombok.Data;
 
 import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 @Data
 public class TeamVO implements Serializable {
@@ -33,9 +34,19 @@ public class TeamVO implements Serializable {
     private Date expireTime;
 
     /**
-     * 用户id
+     * 队长id
      */
     private Long userId;
+
+    /**
+     * 队长实体
+     */
+    private UserVO createUser;
+
+    /**
+     * 队伍成员列表
+     */
+    private List<UserVO> userList;
 
     /**
      * 0-公开 1-私有 2-加密
