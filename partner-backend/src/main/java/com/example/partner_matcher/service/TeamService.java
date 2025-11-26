@@ -9,6 +9,7 @@ import com.example.partner_matcher.model.domain.request.TeamJoinRequest;
 import com.example.partner_matcher.model.domain.request.TeamQuitRequest;
 import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
+import com.example.partner_matcher.model.domain.vo.TeamVO;
 
 import java.util.List;
 
@@ -66,4 +67,13 @@ public interface TeamService extends IService<Team> {
      * @return
      */
     boolean disbandTeam(TeamDisbandRequest teamDisbandRequest, User loginUser);
+
+    /**
+     * 根据队伍id获取队伍信息
+     * 目前队伍成员不包括队长
+     * @param teamId 队伍id
+     * @param loginUser 登录用户
+     * @return
+     */
+    TeamVO getTeamDetailById(Long teamId, User loginUser);
 }

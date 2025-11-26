@@ -16,6 +16,7 @@ import com.example.partner_matcher.model.domain.request.TeamJoinRequest;
 import com.example.partner_matcher.model.domain.request.TeamQuitRequest;
 import com.example.partner_matcher.model.domain.request.TeamUpdateRequest;
 import com.example.partner_matcher.model.domain.vo.TeamUserVO;
+import com.example.partner_matcher.model.domain.vo.TeamVO;
 import com.example.partner_matcher.model.domain.vo.UserVO;
 import com.example.partner_matcher.model.enums.TeamStatusEnum;
 import com.example.partner_matcher.service.TeamService;
@@ -393,6 +394,40 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
             throw new BusinessException(ErrorCode.SYSTEM_ERROR, "队伍删除失败");
         }
         return result;
+    }
+
+    @Override
+    public TeamVO getTeamDetailById(Long teamId, User loginUser) {
+        // 校验队伍是否存在
+        if  (teamId == null || teamId <= 0) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        QueryWrapper<Team> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("id", teamId);
+        Team team = this.getOne(queryWrapper);
+        if (team == null) {
+            throw new BusinessException(ErrorCode.NULL_ERROR, "队伍不存在");
+        }
+        // 查询关联信息获取队伍成员信息
+        QueryWrapper<UserTeam> userTeamWrapper = new QueryWrapper<>();
+        userTeamWrapper.eq("team_id", teamId);
+        TeamVO teamVO = new TeamVO();
+        BeanUtils.copyProperties(team, teamVO);
+        ArrayList<UserVO> userVOS = new ArrayList<>();
+        for (UserTeam userTeam : userTeamService.list(userTeamWrapper)) {
+            Long userId = userTeam.getUserId();
+            User user = userService.getById(userId);
+            UserVO userVO = new UserVO();
+            BeanUtils.copyProperties(user, userVO);
+            // 队长应该将队长信息传入
+            if (userId.equals(team.getUserId())) {
+                teamVO.setCreateUser(userVO);
+                continue;
+            }
+            userVOS.add(userVO);
+        }
+        teamVO.setUserList(userVOS);
+        return teamVO;
     }
 
     /**

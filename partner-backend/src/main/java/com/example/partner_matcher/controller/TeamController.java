@@ -30,6 +30,19 @@ public class TeamController {
     @Autowired
     private UserService userService;
 
+    @GetMapping("/detail")
+    BaseResponse<TeamVO> getTeamDetailById(@RequestParam Long teamId, HttpServletRequest request) {
+        if (teamId == null || teamId <= 0) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        User loginUser = userService.getLoginUser(request);
+        if (loginUser == null) {
+            throw new BusinessException(ErrorCode.NO_AUTH, "用户未登录");
+        }
+        TeamVO teamVO = teamService.getTeamDetailById(teamId, loginUser);
+        return ResultUtils.success(teamVO);
+    }
+
     @PostMapping("/create")
     BaseResponse<Long> createTeam(@RequestBody TeamCreateRequest teamCreateRequest, HttpServletRequest request) {
         // 前端时间格式：yyyy-MM-dd HH:mm:ss
