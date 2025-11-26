@@ -8,6 +8,7 @@ import UserEditView from '@/views/UserEditView.vue'
 import SearchResultView from '@/views/SearchResultView.vue'
 import UserLoginView from '@/views/UserLoginView.vue'
 import TeamAddView from '@/views/TeamAddView.vue'
+import TeamDetailView from '@/views/TeamDetailView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -26,6 +27,11 @@ const router = createRouter({
       path: '/recommend/teams',
       name: 'teams-recommend',
       component: TeamRecommendView,
+    },
+    {
+      path: '/team/detail/:id',
+      name: '',
+      component: TeamDetailView
     },
     {
       path: '/myteams',
