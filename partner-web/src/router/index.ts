@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
-import PartnerView from '@/views/PartnerView.vue'
-import TeamView from '@/views/TeamView.vue'
+import PartnerRecommendView from '@/views/PartnerRecommendView.vue'
+import TeamRecommendView from '@/views/TeamRecommendView.vue'
+import MyTeamView from '@/views/MyTeamView.vue'
 import MineView from '@/views/MineView.vue'
 import SearchView from '@/views/SearchView.vue'
 import UserEditView from '@/views/UserEditView.vue'
@@ -15,17 +15,22 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      component: HomeView,
+      redirect: '/recommend/partners'
     },
     {
-      path: '/partner',
-      name: 'partner',
-      component: PartnerView,
+      path: '/recommend/partners',
+      name: 'partners-recommend',
+      component: PartnerRecommendView
     },
     {
-      path: '/team',
-      name: 'team',
-      component: TeamView,
+      path: '/recommend/teams',
+      name: 'teams-recommend',
+      component: TeamRecommendView,
+    },
+    {
+      path: '/myteams',
+      name: 'myteams',
+      component: MyTeamView,
     },
     {
       path: '/team/add',

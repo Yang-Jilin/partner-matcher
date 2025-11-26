@@ -1,3 +1,0 @@
-<template>
-  Partner
-</template>

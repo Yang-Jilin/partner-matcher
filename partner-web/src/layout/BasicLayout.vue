@@ -3,13 +3,13 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const router = useRouter()
-const active = ref('推荐')
+const active = ref('伙伴推荐')
 
 const onClickLeft = () => {
   router.back()
 }
 const onClickRight = () => {
-  router.push('/search')
+  router.push('/search/partner')
 }
 </script>
 
@@ -30,10 +30,10 @@ const onClickRight = () => {
   </div>
   
   <van-tabbar v-model="active" route>
-    <van-tabbar-item to="/" name="推荐" icon="home-o">首页</van-tabbar-item>
-    <van-tabbar-item to="/partner" name="伙伴" icon="search">伙伴</van-tabbar-item>
-    <van-tabbar-item to="/team" name="队伍" icon="friends-o">队伍</van-tabbar-item>
-    <van-tabbar-item to="/mine" name="个人" icon="setting-o">个人</van-tabbar-item>
+    <van-tabbar-item to="/recommend/partners" name="伙伴推荐" icon="home-o">伙伴推荐</van-tabbar-item>
+    <van-tabbar-item to="/recommend/teams" name="队伍推荐" icon="search">队伍推荐</van-tabbar-item>
+    <van-tabbar-item to="/myteams" name="我的队伍" icon="friends-o">我的队伍</van-tabbar-item>
+    <van-tabbar-item to="/mine" name="个人中心" icon="setting-o">个人中心</van-tabbar-item>
   </van-tabbar>
 </template>
 
