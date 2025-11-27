@@ -157,8 +157,10 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
             }
             queryWrapper.eq("status", statusEnum.getValue());
         }
-        // 2. 不展示已过期的队伍
-        queryWrapper.and(qw -> qw.gt("expire_time", new Date()).or().isNull("expire_time"));
+        // 2. 不是管理员和队长，不展示已过期的队伍
+        if (!isAdmin) {
+            queryWrapper.and(qw -> qw.gt("expire_time", new Date()).or().isNull("expire_time"));
+        }
         List<Team> teamList = this.list(queryWrapper);
         if (CollectionUtils.isEmpty(teamList)) {
             return new ArrayList<>();

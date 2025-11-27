@@ -66,6 +66,14 @@ public class TeamController {
             throw new BusinessException(ErrorCode.PARAMS_ERROR, "请求参数为空");
         }
         boolean isAdmin = userService.isAdmin(request);
+        User loginUser = userService.getLoginUser(request);
+        if (loginUser == null) {
+            throw new BusinessException(ErrorCode.NO_AUTH, "用户未登录");
+        } else {
+            if (loginUser.getId().equals(teamQuery.getUserId())) {
+                isAdmin = true;
+            }
+        }
         List<TeamUserVO> teamlist = teamService.listTeams(teamQuery, isAdmin);
         return ResultUtils.success(teamlist);
     }
