@@ -37,7 +37,7 @@ onMounted(async () => {
 })
 </script>
 <template>
-  <div style="height: 100%; display: flex; flex: 1; flex-direction: column; justify-content: center; align-items: center;">
+  <div>
     <van-cell v-for="user in userList" size="normal" center>
       <template #icon>
         <img :src="user.avatarUrl" width="48px" height="48px" />
@@ -52,7 +52,7 @@ onMounted(async () => {
         }}</van-tag>
       </template>
     </van-cell>
-    <div style="margin-bottom: 20%;">
+    <div>
       <van-empty v-if="!userList || userList.length < 1" description="暂无推荐" />
     </div>
   </div>
