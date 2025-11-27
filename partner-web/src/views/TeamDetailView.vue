@@ -1,13 +1,15 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import myAxios from '@/plugins/myAxios'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { showFailToast, showSuccessToast } from 'vant'
 
 const route = useRoute()
+const router = useRouter()
 
 const teamId = route.params.id
 const team = ref({})
+const currentUser = ref({})
 
 onMounted(async () => {
   const res = await myAxios.get('/team/detail', {
@@ -17,6 +19,12 @@ onMounted(async () => {
   })
   if (res?.code === 0) {
     team.value = res.data
+  }
+  let resUser = await myAxios.get('/user/current')
+  if (resUser?.code === 0) {
+    currentUser.value = resUser.data
+  } else {
+    showFailToast('用户未登录')
   }
 })
 
@@ -31,6 +39,23 @@ const joinTeam = async () => {
     showFailToast(`加入失败, ${res.description}`)
   }
 }
+ 
+const editTeam = () => {
+  router.push({
+    name: 'teamedit',
+    params: {
+      id: teamId
+    }
+  })
+}
+
+const quitTeam = async () => {
+  
+}
+
+const disbandTeam = async () => {
+  
+}
 </script>
 <template>
   <div>
@@ -43,10 +68,13 @@ const joinTeam = async () => {
         <van-cell title="过期时间" :value="team.expireTime" />
         <van-cell title="队长" :value="team.createUser?.username" />
         <van-cell v-for="user in team.userList" title="队伍成员" :value="user.username" />
-        
-        <van-field v-model="password" type="password" label="密码" v-if="team.status === 2" :rules="[{ required: true, message: '加密队伍请填写密码' }]"/>
       </van-cell-group>
-      <div style="max-width: 100vw; padding-left: 10px; padding-right: 10px">
+      <div v-if="currentUser.id === team.createUser?.id" style="max-width: 100vw; padding-left: 10px; padding-right: 10px;">
+        <van-button block type="primary" size="normal" @click="editTeam" style="margin-bottom: 10px;">编辑队伍</van-button>
+        <van-button block type="primary" size="normal" @click="quitTeam" style="margin-bottom: 10px;">退出队伍</van-button>
+        <van-button block type="primary" size="normal" @click="disbandTeam">解散队伍</van-button>
+      </div>
+      <div v-else style="max-width: 100vw; padding-left: 10px; padding-right: 10px;">
         <van-button block type="primary" size="normal" @click="joinTeam">加入队伍</van-button>
       </div>
     </div>
