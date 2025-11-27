@@ -47,7 +47,7 @@ const onSubmit = async () => {
   if (res?.code === 0) {
     showSuccessToast('新建队伍成功')
     router.push({
-      path: '/team',
+      path: '/myteams',
       replace: true
     })
   }
