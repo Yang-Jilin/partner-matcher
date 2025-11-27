@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import myAxios from '@/plugins/myAxios'
+import { showFailToast } from 'vant'
 
 const teamList = ref([
   // 示例（信息有点多，应该得过滤一下）
@@ -32,6 +33,7 @@ const teamList = ref([
     userId: 0,
   },
 ])
+const searchText = ref()
 
 onMounted(async () => {
   const res = await myAxios.get('/team/list')
@@ -40,8 +42,24 @@ onMounted(async () => {
   }
 })
 
-const onSearch = () => {
-  
+const onSearch = async () => {
+  const res = await myAxios.get('/team/list', {
+    params: {
+      searchText: searchText.value,
+    },
+  })
+  if (res?.code === 0) {
+    teamList.value = res.data
+  } else {
+    showFailToast('没有找到相关队伍')
+  }
+}
+
+const doClear = async () => {
+  const res = await myAxios.get('/team/list')
+  if (res?.code === 0) {
+    teamList.value = res.data
+  }
 }
 </script>
 <template>
@@ -52,6 +70,7 @@ const onSearch = () => {
     show-action
     action-text="清空"
     @search="onSearch"
+    @cancel="doClear"
   />
   <van-cell
     v-for="team in teamList"
