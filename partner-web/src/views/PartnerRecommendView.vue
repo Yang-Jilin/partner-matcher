@@ -3,7 +3,9 @@ import { onMounted, ref } from 'vue'
 import myAxios from '@/plugins/myAxios'
 import { showFailToast, showSuccessToast } from 'vant'
 import qs from 'qs'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const userList = ref([])
 const tags = []
 
@@ -38,6 +40,12 @@ onMounted(async () => {
 </script>
 <template>
   <div>
+    <van-search
+      v-model="searchText"
+      placeholder="请输入伙伴关键字"
+      wrap-with-form
+      @click-input="router.push('/search/partners')"
+    />
     <van-cell v-for="user in userList" size="normal" center>
       <template #icon>
         <img :src="user.avatarUrl" width="48px" height="48px" />

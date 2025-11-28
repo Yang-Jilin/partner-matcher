@@ -1,30 +1,15 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
 
-const router = useRouter()
 const active = ref('伙伴推荐')
 
-const onClickLeft = () => {
-  router.back()
-}
-const onClickRight = () => {
-  router.push('/search/partners')
-}
 </script>
 
 <template>
   <div class="layout-container" style="height: 100vh; display: flex; flex-direction: column">
     <van-nav-bar
       :title="active"
-      left-text="返回"
-      left-arrow
-      @click-left="onClickLeft"
-      @click-right="onClickRight"
     >
-      <template #right>
-        <van-icon name="search" size="18" />
-      </template>
     </van-nav-bar>
 
     <div class="content" style="padding-bottom: 50px">
