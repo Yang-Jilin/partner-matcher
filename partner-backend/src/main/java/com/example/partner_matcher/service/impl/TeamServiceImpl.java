@@ -290,7 +290,7 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
         }
         long teamUserCount = countTeamUserByTeamId(teamId);
         Integer maxNum = queryTeam.getMaxNum();
-        if (maxNum == null || teamUserCount > maxNum) {
+        if (maxNum == null || teamUserCount >= maxNum) {
             throw new BusinessException(ErrorCode.NULL_ERROR, "加入队伍人数已达上限");
         }
         // 4. 禁止加入私有队伍
