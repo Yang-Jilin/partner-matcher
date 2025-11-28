@@ -207,11 +207,11 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
             Set<String> tempTagNameSet = gson.fromJson(tagsStr, new TypeToken<Set<String>>() {}.getType());
             tempTagNameSet = Optional.ofNullable(tempTagNameSet).orElse(new HashSet<>());
             for (String tagName : tempTagNameSet) {
-                if (!tagNameList.contains(tagName)) {
-                    return false;
+                if (tagNameList.contains(tagName)) {
+                    return true;
                 }
             }
-            return true;
+            return false;
         }).map(this::getSafetyUser).collect(Collectors.toList());
     }
 

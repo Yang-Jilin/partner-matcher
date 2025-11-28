@@ -11,7 +11,7 @@ type UserType = {
   invitedCode?: string
   userState: number
   userRole: number
-  avatarURL: string
+  avatarUrl: string
   tags: string[]
   createTime: Data
 }
