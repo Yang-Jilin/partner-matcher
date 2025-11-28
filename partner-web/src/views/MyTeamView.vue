@@ -18,41 +18,18 @@ onMounted(async () => {
   } else {
     showFailToast('用户未登录')
   }
-  let resPublic = await myAxios.get('/team/list', {
-    params: {
-      userId: user.value.id,
-    },
-  })
-  if (resPublic?.code === 0) {
-    publicTeamList.value = resPublic.data
+  res = await myAxios.get('/team/list/my-teams')
+  if (res?.code === 0) {
+    for (let i = 0; i < res.data.length; i++) {
+      let team = res.data[i]
+      if (team.status === 0) publicTeamList.value.push(team)
+      else if (team.status === 1) privateTeamList.value.push(team)
+      else if (team.status === 2) secretTeamList.value.push(team)
+    }
   } else {
-    showFailToast('获取我的公共队伍信息失败')
-  }
-  let resPrivate = await myAxios.get('/team/list', {
-    params: {
-      userId: user.value.id,
-      status: 1
-    },
-  })
-  if (resPrivate?.code === 0) {
-    privateTeamList.value = resPrivate.data
-  } else {
-    showFailToast('获取我的私有队伍信息失败')
-  }
-  let resSecret = await myAxios.get('/team/list', {
-    params: {
-      userId: user.value.id,
-      status: 2
-    },
-  })
-  if (resSecret?.code === 0) {
-    secretTeamList.value = resSecret.data
-  } else {
-    showFailToast('获取我的私有队伍信息失败')
+    showFailToast('获取我的队伍信息失败')
   }
 
-  console.log(publicTeamList);
-  
 })
 
 const createTeam = () => {
