@@ -1,5 +1,6 @@
 package com.example.partner_matcher.service.impl;
 
+import com.baomidou.mybatisplus.core.conditions.query.Query;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
@@ -28,6 +29,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.Array;
 import java.util.*;
 
 /**
@@ -181,6 +183,33 @@ public class TeamServiceImpl extends ServiceImpl<TeamMapper, Team>
                 BeanUtils.copyProperties(user, userVO);
                 teamUserVO.setCreateUser(userVO);
             }
+            teamUserVOList.add(teamUserVO);
+        }
+        return teamUserVOList;
+    }
+
+    @Override
+    public List<TeamUserVO> listTeamsByUser(User user) {
+        if (user == null) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        Long userId = user.getId();
+        QueryWrapper<UserTeam> userTeamWrapper = new QueryWrapper<>();
+        userTeamWrapper.eq("user_id", userId);
+        List<UserTeam> userTeamList = userTeamService.list(userTeamWrapper);
+        ArrayList<TeamUserVO> teamUserVOList = new ArrayList<>();
+        for (UserTeam userTeam : userTeamList) {
+            Long teamId = userTeam.getTeamId();
+            Team team = this.getById(teamId);
+            if (team == null) {
+                continue;
+            }
+            TeamUserVO teamUserVO = new TeamUserVO();
+            BeanUtils.copyProperties(team, teamUserVO);
+            User createUser = userService.getById(team.getUserId());
+            UserVO userVO = new UserVO();
+            BeanUtils.copyProperties(createUser, userVO);
+            teamUserVO.setCreateUser(userVO);
             teamUserVOList.add(teamUserVO);
         }
         return teamUserVOList;

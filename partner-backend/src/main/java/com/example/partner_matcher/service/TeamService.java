@@ -37,6 +37,13 @@ public interface TeamService extends IService<Team> {
     List<TeamUserVO> listTeams(TeamQuery teamQuery, boolean isAdmin);
 
     /**
+     * 查询用户的所有队伍
+     * @param user
+     * @return
+     */
+    List<TeamUserVO> listTeamsByUser(User user);
+
+    /**
      * 修改队伍信息
      * @param teamUpdateRequest
      * @param loginUser

@@ -78,6 +78,16 @@ public class TeamController {
         return ResultUtils.success(teamlist);
     }
 
+    @GetMapping("/list/my-teams")
+    BaseResponse<List<TeamUserVO>> listTeamByUser(HttpServletRequest request) {
+        User loginUser = userService.getLoginUser(request);
+        if (loginUser == null) {
+            throw new BusinessException(ErrorCode.NO_AUTH, "未登录");
+        }
+        List<TeamUserVO> teamUserVOS = teamService.listTeamsByUser(loginUser);
+        return ResultUtils.success(teamUserVOS);
+    }
+
     @PostMapping("/update")
     BaseResponse<Boolean> updateTeam(@RequestBody TeamUpdateRequest teamUpdateRequest, HttpServletRequest request) {
         if (teamUpdateRequest ==  null) {
