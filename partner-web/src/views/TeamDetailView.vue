@@ -56,6 +56,14 @@ const quitTeam = async () => {
 const disbandTeam = async () => {
   
 }
+
+const isTeamMember = () => {
+  const userList = team.value.userList
+  for (let i = 0; i < userList.length; i++) {
+    if (userList[i].id === currentUser.value.id) return true
+    else return false 
+  }
+}
 </script>
 <template>
   <div>
@@ -73,6 +81,9 @@ const disbandTeam = async () => {
         <van-button block type="primary" size="normal" @click="editTeam" style="margin-bottom: 10px;">编辑队伍</van-button>
         <van-button block type="primary" size="normal" @click="quitTeam" style="margin-bottom: 10px;">退出队伍</van-button>
         <van-button block type="primary" size="normal" @click="disbandTeam">解散队伍</van-button>
+      </div>
+      <div v-else-if="isTeamMember" style="max-width: 100vw; padding-left: 10px; padding-right: 10px;">
+        <van-button block type="primary" size="normal" @click="quitTeam" style="margin-bottom: 10px;">退出队伍</van-button>
       </div>
       <div v-else style="max-width: 100vw; padding-left: 10px; padding-right: 10px;">
         <van-button block type="primary" size="normal" @click="joinTeam">加入队伍</van-button>
