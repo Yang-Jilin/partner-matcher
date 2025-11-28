@@ -62,7 +62,7 @@ const createTeam = () => {
             :value="team.description"
             :label="`队长: ${team.createUser.username}`"
           />
-          <van-empty v-else description="暂无公共队伍" />
+          <van-empty v-else description="暂无私有队伍" />
         </van-tab>
         <van-tab title="加密" name="secret">
           <van-cell v-if="secretTeamList && secretTeamList.length > 0"
@@ -74,7 +74,7 @@ const createTeam = () => {
             :value="team.description"
             :label="`队长: ${team.createUser.username}`"
           />
-          <van-empty v-else description="暂无公共队伍" />
+          <van-empty v-else description="暂无加密队伍" />
         </van-tab>
       </van-tabs>
     </div>
