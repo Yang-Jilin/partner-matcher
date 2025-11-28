@@ -65,7 +65,17 @@ const quitTeam = async () => {
   }
 }
 
-const disbandTeam = async () => {}
+const disbandTeam = async () => {
+  const res = await myAxios.post('/team/disband', {
+    teamId: teamId 
+  })
+  if (res?.code === 0) {
+    showSuccessToast('解散队伍成功')
+    router.back()
+  } else {
+    showFailToast('解散队伍失败')
+  }
+}
 
 const checkIsTeamMember = () => {
   if (!team.value.userList || !Array.isArray(team.value.userList) || team.value.userList.length === 0 || !currentUser.value.id) {
