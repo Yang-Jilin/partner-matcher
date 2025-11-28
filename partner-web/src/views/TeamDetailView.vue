@@ -53,7 +53,7 @@ const editTeam = () => {
 }
 
 const quitTeam = async () => {
-  const res = myAxios.post('/team/quit', {
+  const res = await myAxios.post('/team/quit', {
     teamId: teamId,
   })
   if (res?.code === 0) {
