@@ -141,4 +141,16 @@ public class UserController {
         }
         return ResultUtils.success(userService.removeById(id));
     }
+
+    @GetMapping("/match")
+    public BaseResponse<List<User>> matchUsers(long num, HttpServletRequest request) {
+        if (num <= 0 || num >= 20) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR);
+        }
+        User loginUser = userService.getLoginUser(request);
+        if (loginUser == null) {
+            throw new BusinessException(ErrorCode.NO_LOGIN);
+        }
+        return ResultUtils.success(userService.matchUsers(num, loginUser));
+    }
 }
