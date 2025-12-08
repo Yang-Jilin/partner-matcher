@@ -1,7 +1,11 @@
 import axios from 'axios'
 
+const isDev = process.env.NODE_ENV === 'development'
+
 const myAxios = axios.create({
-  baseURL: 'http://localhost:8080/api/',
+  baseURL: isDev
+    ? 'http://localhost:8080/api/'
+    : 'https://partner-matcher-205177-6-1390406245.sh.run.tcloudbase.com/api/',
   // 请求需要带上凭证（cookie）
   withCredentials: true,
 })
