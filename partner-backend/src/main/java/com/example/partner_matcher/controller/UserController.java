@@ -24,7 +24,7 @@ import static com.example.partner_matcher.constant.UserConstant.USER_LOGIN_STATE
 @Slf4j
 @RestController
 @RequestMapping("/user")
-@CrossOrigin(value = "http://localhost:5173", allowCredentials = "true")
+@CrossOrigin(origins = {"https://partner-matcher.netlify.app", "http://localhost:5173"}, allowCredentials = "true")
 public class UserController {
 
     @Resource

@@ -21,7 +21,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/team")
-@CrossOrigin(value = "http://localhost:5173", allowCredentials = "true")
+@CrossOrigin(origins = {"https://partner-matcher.netlify.app", "http://localhost:5173"}, allowCredentials = "true")
 public class TeamController {
 
     @Autowired
