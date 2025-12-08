@@ -9,8 +9,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class PartnerMatcherApplication {
 
     public static void main(String[] args) {
+//        System.setProperty("spring.profiles.active", "prod");
         SpringApplication.run(PartnerMatcherApplication.class, args);
     }
 
 }
-     

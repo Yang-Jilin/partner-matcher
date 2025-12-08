@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: partner-matcher
+  # DataSource Config
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    username: root
+    password: Ihavenotime@3918
+    url: jdbc:mysql://sh-cynosdbmysql-grp-jfkrse1c.sql.tencentcdb.com:27567/partner_matcher?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai
+  # session失效时间
+  session:
+    timeout: 43200  # 12小时
+    store-type: none
+  mvc:
+    path match:
+      matching-strategy: ANT_PATH_MATCHER
+#  redis:
+#    port: 6379
+#    host:
+#    database: 0
+  # 解决请求传递的时间到后端多8小时
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+    session:
+      cookie:
+        domain: localhost
+  address: 0.0.0.0
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDeleted # 全局逻辑删除字段名
+      logic-delete-value: 1 # 逻辑已删除值
+      logic-not-delete-value: 0 # 逻辑未删除值

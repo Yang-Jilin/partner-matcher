@@ -144,7 +144,6 @@
                 <version>${spring-boot.version}</version>
                 <configuration>
                     <mainClass>com.example.partner_matcher.PartnerMatcherApplication</mainClass>
-                    <skip>true</skip>
                 </configuration>
                 <executions>
                     <execution>

@@ -1,3 +1,5 @@
+create schema if not exists partner_matcher;
+
 create table partner_matcher.user
 (
     id            bigint auto_increment comment '主键'
