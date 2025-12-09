@@ -16,7 +16,7 @@ public interface UserService extends IService<User> {
 
     BaseResponse<Long> userRegister(String userAccount, String userPassword, String checkPassword, String invitedCode);
 
-    BaseResponse<User> userLogin(String userAccount, String userPassword, HttpServletRequest request);
+    User userLogin(String userAccount, String userPassword, HttpServletRequest request);
 
     User getSafetyUser(User originalUser);
 

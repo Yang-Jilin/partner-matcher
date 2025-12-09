@@ -113,7 +113,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
      * @return
      */
     @Override
-    public BaseResponse<User> userLogin(String userAccount, String userPassword, HttpServletRequest request) {
+    public User userLogin(String userAccount, String userPassword, HttpServletRequest request) {
         // 1.校验
         if (StringUtils.isAnyBlank(userAccount, userPassword)) {
             throw new BusinessException(ErrorCode.PARAMS_ERROR);
@@ -136,7 +136,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
         User user = userMapper.selectOne(queryWrapper);
         if (user == null) {
             log.error("user login failed, userAccount cannot match userPassword");
-            throw new BusinessException(ErrorCode.NULL_ERROR, "账号已存在");
+            throw new BusinessException(ErrorCode.NULL_ERROR, "账号不存在");
         }
 
         // 2.记录登录态
@@ -144,7 +144,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
         User safetyUser = getSafetyUser(user);
         // 记录用户登录态
         request.getSession().setAttribute(USER_LOGIN_STATE, safetyUser);
-        return ResultUtils.success(user);
+        return safetyUser;
     }
 
     /**

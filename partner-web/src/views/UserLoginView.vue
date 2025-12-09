@@ -10,22 +10,17 @@ const user = ref({})
 
 const onLogin = async (values) => {
   console.log('login', values)
-  user.value = await myAxios.post('/user/login', {
+  const res = await myAxios.post('/user/login', {
     userAccount: userAccount.value  ,
     userPassword: userPassword.value
   })
-  .then(function (response) {
-    console.log('login success', response);  
-    return response.data
-  })
-  .catch(function (error) {
-    console.log('login error', error);
-    showFailToast('登录失败')
-  });
-  if (user) {
-    console.log(user.value);
-    showSuccessToast(`登录成功! ${user.value.username}`)
+  if (res?.code === 0) {
+    console.log(res.data);
+    user = res.data
+    showSuccessToast('登录成功!')
     router.replace('/')
+  } else {
+    showFailToast('登录失败')
   }
 }
 
