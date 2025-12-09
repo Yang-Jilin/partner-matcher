@@ -45,6 +45,10 @@ const toLogin = () => {
   router.push('/login')
 }
 
+const toRegister = () => {
+  router.push('/register')
+}
+
 const logout = async () => {
   // 发送登出请求
   const res = await myAxios
@@ -116,6 +120,7 @@ const logout = async () => {
     </div>
     <div style="margin: 16px">
       <van-button round block type="primary" size="normal" @click="toLogin">去登录</van-button>
+      <van-button round block type="primary" size="normal" @click="toRegister" style="margin-top: 16px;">去注册</van-button>
     </div>
   </div>
 </template>

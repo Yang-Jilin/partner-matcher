@@ -10,6 +10,7 @@ import UserLoginView from '@/views/UserLoginView.vue'
 import TeamAddView from '@/views/TeamAddView.vue'
 import TeamDetailView from '@/views/TeamDetailView.vue'
 import TeamEditView from '@/views/TeamEditView.vue'
+import UserRegisterView from '@/views/UserRegisterView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -17,12 +18,12 @@ const router = createRouter({
     {
       path: '/',
       name: 'home',
-      redirect: '/recommend/partners'
+      redirect: '/recommend/partners',
     },
     {
       path: '/recommend/partners',
       name: 'partners-recommend',
-      component: PartnerRecommendView
+      component: PartnerRecommendView,
     },
     {
       path: '/recommend/teams',
@@ -32,7 +33,7 @@ const router = createRouter({
     {
       path: '/team/detail/:id',
       name: '',
-      component: TeamDetailView
+      component: TeamDetailView,
     },
     {
       path: '/myteams',
@@ -61,18 +62,23 @@ const router = createRouter({
     },
     {
       path: '/search/partners',
-      component: PartnerSearchView
+      component: PartnerSearchView,
     },
     {
       path: '/user/list',
       name: 'userlist',
-      component: SearchResultView
+      component: SearchResultView,
     },
     {
       path: '/login',
       name: 'userlogin',
-      component: UserLoginView
-    }
+      component: UserLoginView,
+    },
+    {
+      path: '/register',
+      name: 'userRegister',
+      component: UserRegisterView,
+    },
   ],
 })
 
