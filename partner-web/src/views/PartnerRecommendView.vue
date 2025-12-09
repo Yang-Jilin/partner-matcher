@@ -21,12 +21,10 @@ onMounted(async () => {
     })
     .then(function (response) {
       console.log('/user/recommend succeed', response)
-      showSuccessToast('请求成功')
       return response.data
     })
     .catch(function (error) {
       console.log('/user/recommend error', error)
-      showFailToast('请求失败')
     })
   console.log(userListData)
 

@@ -16,7 +16,7 @@ const onLogin = async (values) => {
   })
   if (res?.code === 0) {
     console.log(res.data);
-    user = res.data
+    user.value = res.data
     showSuccessToast('登录成功!')
     router.replace('/')
   } else {

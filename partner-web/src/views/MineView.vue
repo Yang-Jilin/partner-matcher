@@ -1,6 +1,6 @@
 <script setup>
 import { showFailToast, showSuccessToast } from 'vant'
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import myAxios from '@/plugins/myAxios'
 
@@ -22,9 +22,18 @@ onMounted(async () => {
   const res = await myAxios.get('/user/current')
   if (res.code === 0) {
     user.value = res.data
-    showSuccessToast('获取用户信息成功')
   } else {
-    showFailToast('获取用户信息失败')
+    console.log('用户未登录');
+  }
+})
+
+const genderDisplay = computed(() => {
+  if (user.value.gender === 0) {
+    return '男'
+  } else if (user.value.gender === 1) {
+    return '女'
+  } else {
+    return '未设置' 
   }
 })
 
@@ -90,7 +99,7 @@ const logout = async () => {
       <van-cell title="账号" :value="user.userAccount" />
       <van-cell
         title="性别"
-        :value="user.gender"
+        :value="genderDisplay"
         is-link
         @click="toEdit('gender', '性别', user.gender)"
       />

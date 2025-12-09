@@ -42,9 +42,23 @@ const onSubmit = async (values) => {
 
 </script>
 <template>
-  <van-form @submit="onSubmit">
+  <van-form @submit="onSubmit">    
     <van-cell-group inset>
+      <!-- 性别编辑使用单选按钮 -->
       <van-field
+        v-if="editUser.editKey === 'gender'"
+        :name="editUser.editKey"
+        :label="editUser.editName"
+      >
+        <template #input>
+          <van-radio-group v-model="editUser.currentValue" direction="horizontal">
+            <van-radio name="0">男</van-radio>
+            <van-radio name="1">女</van-radio>
+          </van-radio-group>
+        </template>
+      </van-field>
+      <van-field
+        v-else
         v-model="editUser.currentValue"
         :name="editUser.editKey"
         :label="editUser.editName"

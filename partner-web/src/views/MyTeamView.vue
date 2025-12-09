@@ -16,7 +16,7 @@ onMounted(async () => {
   if (res.code === 0) {
     user.value = res.data
   } else {
-    showFailToast('用户未登录')
+    showFailToast('请先登录')
   }
   res = await myAxios.get('/team/list/my-teams')
   if (res?.code === 0) {
@@ -27,7 +27,7 @@ onMounted(async () => {
       else if (team.status === 2) secretTeamList.value.push(team)
     }
   } else {
-    showFailToast('获取我的队伍信息失败')
+    console.log('获取我的队伍信息失败')
   }
 
 })
@@ -78,8 +78,8 @@ const createTeam = () => {
         </van-tab>
       </van-tabs>
     </div>
-    <div style="margin: 16px">
-      <van-button round block type="primary" @click="createTeam"> 新建队伍 </van-button>
+    <div style="margin: 16px; display: flex; flex-direction: column-reverse; height: 100%;">
+      <van-button round block type="primary" @click="createTeam" > 新建队伍 </van-button>
     </div>
   </div>
 </template>

@@ -26,7 +26,8 @@ onMounted(async () => {
     currentUser.value = resUser.data
     checkIsTeamMember()
   } else {
-    showFailToast('用户未登录')
+    console.log('用户未登录')
+    showFailToast('请先登录')
   }
 })
 
