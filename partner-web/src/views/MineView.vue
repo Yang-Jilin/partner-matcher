@@ -22,8 +22,9 @@ onMounted(async () => {
   const res = await myAxios.get('/user/current')
   if (res.code === 0) {
     user.value = res.data
+    user.value.tags = JSON.parse(user.value.tags)
   } else {
-    console.log('用户未登录');
+    console.log('用户未登录')
   }
 })
 
@@ -33,7 +34,7 @@ const genderDisplay = computed(() => {
   } else if (user.value.gender === 1) {
     return '女'
   } else {
-    return '未设置' 
+    return '未设置'
   }
 })
 
@@ -115,6 +116,9 @@ const logout = async () => {
         is-link
         @click="toEdit('email', '邮箱', user.email)"
       />
+      <van-cell title="标签" is-link @click="toEdit('tags', '标签', user.tags)"
+        ><van-tag v-for="tag in user.tags" type="primary" style="margin-left: 5px;">{{ tag }}</van-tag></van-cell
+      >
       <van-cell title="邀请码" :value="user.invitedCode" />
       <van-cell title="注册时间" :value="user.createTime" />
     </van-cell-group>
@@ -129,7 +133,15 @@ const logout = async () => {
     </div>
     <div style="margin: 16px">
       <van-button round block type="primary" size="normal" @click="toLogin">去登录</van-button>
-      <van-button round block type="primary" size="normal" @click="toRegister" style="margin-top: 16px;">去注册</van-button>
+      <van-button
+        round
+        block
+        type="primary"
+        size="normal"
+        @click="toRegister"
+        style="margin-top: 16px"
+        >去注册</van-button
+      >
     </div>
   </div>
 </template>
