@@ -10,14 +10,14 @@ spring:
   # session失效时间
   session:
     timeout: 43200  # 12小时
-    store-type: redis
+#    store-type: redis
   mvc:
     path match:
       matching-strategy: ANT_PATH_MATCHER
-  redis:
-    port: 6379
-    host: localhost
-    database: 0
+#  redis:
+#    port: 6379
+#    host: localhost
+#    database: 0
   # 解决请求传递的时间到后端多8小时
   jackson:
     time-zone: GMT+8
@@ -33,7 +33,7 @@ server:
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   global-config:
     db-config:
       logic-delete-field: isDeleted # 全局逻辑删除字段名

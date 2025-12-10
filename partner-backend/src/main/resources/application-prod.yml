@@ -10,7 +10,7 @@ spring:
   # session失效时间
   session:
     timeout: 43200  # 12小时
-    store-type: none
+#    store-type: redis
   mvc:
     path match:
       matching-strategy: ANT_PATH_MATCHER
@@ -28,13 +28,17 @@ server:
     context-path: /api
     session:
       cookie:
-        domain: localhost
+        domain: partner-matcher.netlify.app
+        path: /
+        same-site: none
+        http-only: false
+        secure: true
   address: 0.0.0.0
 
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
   global-config:
     db-config:
       logic-delete-field: isDeleted # 全局逻辑删除字段名
